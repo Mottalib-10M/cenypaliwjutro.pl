@@ -38,11 +38,14 @@ const wob = ['europa', 'srednia', 'lpg'].includes(page.tool);
 ---
 <PageLayout title={title} description={description} lang={lang} jsonLd={jsonLd} faqs={faqs} related={related} sources={sources} breadcrumbs={[{ label: x.nav }]}>
   <article>
-    <header class="mb-3">
-      <h1 class="text-2xl font-bold text-navy-900 md:text-3xl">{x.h1}</h1>
-      <p class="mt-1 text-base text-navy-700 md:text-lg">{x.intro(H)}</p>
-    </header>
-    <Clamp text={resume} lang={lang} id={`clamp-${page.id}`} class="mb-3" />
+    {/* Bandeau unique (recette du 2026-11-28) : titre, chapeau et résumé dans un seul conteneur peint, sans couture. */}
+    <div data-bandeau>
+      <header class="mb-3">
+        <h1 class="text-2xl font-bold text-navy-900 md:text-3xl">{x.h1}</h1>
+        <p class="mt-1 text-base text-navy-700 md:text-lg">{x.intro(H)}</p>
+      </header>
+      <Clamp text={resume} lang={lang} id={`clamp-${page.id}`} class="mb-3" />
+    </div>
     <div data-outil>
       <Narzedzie tool={page.tool} lang={lang} opts={page.toolProps} methodHref={methodHref} />
     </div>

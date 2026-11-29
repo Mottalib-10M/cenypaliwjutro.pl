@@ -159,6 +159,12 @@ main header:has(> h1) ~ :not([data-outil]):has(~ [data-outil]) a:is([class*="bg-
 main header:has(> h1) ~ :not([data-outil]):has(~ [data-outil]) a:is([class*="bg-"],[class*="border-"]) { background:#fff !important; border:0 !important; border-left:5px solid #DC143C !important; border-radius:10px !important; font-weight:600; padding-top:.5rem !important; padding-bottom:.5rem !important; }
 main header:has(> h1) ~ :not([data-outil]):has(~ [data-outil]) a:is([class*="bg-"],[class*="border-"]):hover { background:#FCF5F6 !important; }
 main header:has(> h1) ~ :not([data-outil]):has(~ [data-outil]) a[class*="rounded-full"] { border-left:0 !important; border-radius:999px !important; }
+/* Bandeau unique (titre + chapeau + résumé) : un seul conteneur peint ; le titre et le résumé n'ont plus d'aplat propre (couture visible entre les deux, 2026-11-29) */
+main [data-bandeau] { background:#1D2230; box-shadow:0 0 0 100vmax #1D2230; clip-path:inset(-3rem -100vmax 0 -100vmax); padding-top:.6rem; padding-bottom:.75rem; }
+main [data-bandeau] > header:has(> h1) { box-shadow:none; clip-path:none; }
+main [data-bandeau] > .clamp { margin-bottom:0 !important; }
+main [data-bandeau] > .clamp :is(p,span,label) { color:#D9DCE4 !important; }
+main [data-bandeau] > .clamp label { text-decoration:underline; text-decoration-color:#DC143C; text-decoration-thickness:2px; }
 /* Le simulateur : carte blanche posée à cheval sur le bandeau (la couleur forte s'arrête à mi-hauteur de la carte) */
 main [data-outil] { background:transparent !important; border-image:linear-gradient(#1D2230 0 170px, transparent 170px) fill 0 / 0 / 0 100vmax !important; padding-bottom:1rem !important; margin-bottom:2.5rem !important; border-style:none !important; }
 main [data-outil] [data-chrome]:not([data-chrome] [data-chrome]), main [data-outil][data-chrome] > * { background:#fff !important; border:1px solid #E5E7EB !important; border-top:6px solid #DC143C !important; border-radius:16px !important; }
