@@ -1,5 +1,5 @@
 {
-"odczyt": "2026-12-02",
+"odczyt": "2026-12-03",
 "okresy": [
 {
 "od": "2026-03-31",
@@ -2345,9 +2345,45 @@
 },
 "url": "https://api.sejm.gov.pl/eli/acts/MP/2026/1194/text.pdf",
 "od": "2026-12-02",
-"do": null,
+"do": "2026-12-02",
 "okres": 2,
 "ogl_dzien": "2026-12-01"
+},
+{
+"src": "mp",
+"poz": 1199,
+"ogl": "2026-12-02",
+"net": {
+"pb95": 5.52,
+"pb98": 6.1,
+"on": 6.75
+},
+"brutto": {
+"pb95": 5.96,
+"pb98": 6.59,
+"on": 7.29
+},
+"url": "https://api.sejm.gov.pl/eli/acts/MP/2026/1199/text.pdf",
+"od": "2026-12-03",
+"do": "2026-12-03",
+"okres": 2,
+"ogl_dzien": "2026-12-02"
+},
+{
+"src": "govpl",
+"poz": null,
+"ogl": "2026-12-03",
+"net": null,
+"brutto": {
+"pb95": 5.99,
+"pb98": 6.63,
+"on": 7.28
+},
+"url": "https://www.gov.pl/web/energia/maksymalna-cena-detaliczna-paliw-obowiazujaca-4-grudnia-2026-r",
+"od": "2026-12-04",
+"do": null,
+"okres": 2,
+"ogl_dzien": "2026-12-03"
 }
 ]
 }
