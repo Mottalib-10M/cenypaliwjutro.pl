@@ -10,7 +10,16 @@ export const CURRENCY = 'PLN';
 export const YEAR = 2026;
 /** Année de création du site — signal d'ancienneté (RECETTE §8.0). */
 export const SITE_FOUNDED = '2026';
-export const LAST_UPDATED = '2026-11-13';
+/** Dates honnêtes (MASTERFACTORY IV.8.2) : rien n'est saisi à la main.
+ *  CONTENT_UPDATED = dernier commit du contenu (scripts/date-maj.mjs, hors fichiers de relevés) ;
+ *  DATA_UPDATED = jour de la dernière annonce de prix maximal ou semaine du dernier bulletin européen ;
+ *  LAST_UPDATED = la plus récente des deux (pages de prix, pied de page, dateModified). */
+import dateMaj from './date-maj.json';
+import cenyDane from './ceny.json';
+import wobDane from './wob.json';
+export const CONTENT_UPDATED: string = dateMaj.date;
+export const DATA_UPDATED: string = [cenyDane.ceny[cenyDane.ceny.length - 1].ogl, wobDane.tydzien].sort().pop()!;
+export const LAST_UPDATED: string = [CONTENT_UPDATED, DATA_UPDATED].sort().pop()!;
 export const AUTHOR_NAME = 'Radif Partners';
 export const AUTHOR_ROLE: Record<string, string> = {"pl": "Niezależny wydawca kalkulatorów cen paliw w Polsce, opartych na obwieszczeniach Ministra Energii w Monitorze Polskim i na tygodniowym biuletynie naftowym Komisji Europejskiej", "en": "Independent publisher of Polish fuel price calculators built on the Minister of Energy notices in Monitor Polski and the European Commission Weekly Oil Bulletin"};
 export const AUTHOR_DESC: Record<string, string> = {"pl": "Radif Partners przepisuje każde obwieszczenie Ministra Energii o maksymalnej cenie paliw opublikowane w Monitorze Polskim, liczy z niego koszt tankowania i przejazdu, pokazuje udział akcyzy, opłaty paliwowej i VAT w litrze oraz szacuje, ile może kosztować litr po końcu pakietu CPN. Średnie tygodniowe, także LPG, pochodzą z biuletynu naftowego Komisji Europejskiej. Nie sprzedajemy paliwa, nie współpracujemy ze stacjami i nie zbieramy danych osobowych.", "en": "Radif Partners transcribes every Minister of Energy notice on the maximum fuel price published in Monitor Polski, turns it into the cost of a full tank and of a trip, shows the share of excise, fuel levy and VAT in a litre and estimates what a litre may cost once the CPN package ends. Weekly averages, LPG included, come from the European Commission Weekly Oil Bulletin. We sell no fuel, have no deal with any station and collect no personal data."};

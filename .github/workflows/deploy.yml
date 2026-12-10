@@ -2,12 +2,16 @@ name: Data update and deploy
 
 # Source : prix maximaux du Ministre de l'Énergie, annoncés chaque jour ouvré l'après-midi (communiqué gov.pl/web/energia,
 # puis position du Monitor Polski lue par l'API ELI du Sejm), et Weekly Oil Bulletin de la Commission européenne
-# (hebdomadaire, lundi/mardi). Relecture en semaine à 15 h 30 et 18 h 30 (heure de Varsovie en hiver) ; le script
+# (hebdomadaire, lundi/mardi). Relecture en semaine à 17 h 05, 19 h 05, 21 h 05 et 23 h 05, plus 6 h 30 du mardi au
+# samedi (heure de Varsovie en hiver ; audit du 2026-12-10 : le communiqué du 10 n'était pas paru à 20 h 19, et le planificateur de GitHub
+# ne lançait qu'un passage par jour avec 5 à 14 h de retard ; il reste en secours d'un déclenchement externe par
+# « gh workflow run deploy.yml ») ; le script
 # (npm run update-data = scripts/build-data.py --fetch --garder) réécrit src/data/ceny.json et src/data/wob.json, et garde
 # la dernière valeur si une source échoue. Les PDF déjà lus (data-raw/, hors git) sont gardés en cache entre deux passes.
 on:
   schedule:
-    - cron: "30 14,17 * * 1-5"
+    - cron: "5 16,18,20,22 * * 1-5"
+    - cron: "30 5 * * 2-6"
   push:
     branches: [main]
   workflow_dispatch:

@@ -156,6 +156,11 @@ def govpl(apres):
     return sorted(out, key=lambda r: r['ogl'])
 
 
+class HorsPeriode(Exception):
+    """Annonce valable hors de toute période OKRESY : la relecture s'arrête (garde() ne l'avale pas), pour ne pas
+    publier une période fausse (audit du 2026-12-10, fin du paquet CPN le 31 décembre 2026)."""
+
+
 def okres(d):
     for o in OKRESY:
         if o['od'] <= d <= o['do']:
@@ -176,7 +181,11 @@ def ważność(rows):
         nxt = rows[i + 1]['ogl'] if i + 1 < len(rows) else None
         fin = o['do'] if o else od
         r['do'] = min(nxt, fin) if nxt else None  # None : en vigueur jusqu'à l'annonce suivante
-        r['okres'] = OKRESY.index(o) if o else None
+        if o is None:
+            raise HorsPeriode(f"annonce du {r['ogl']} ({r['url']}) valable le {od}, hors de toute période OKRESY : "
+                              "lire au Dziennik Ustaw le rozporządzenie qui prolonge la TVA à 8 % (https://api.sejm.gov.pl/eli/acts/DU/2027), "
+                              "l'ajouter à OKRESY dans scripts/build-data.py, mettre à jour params-2026.json et YEAR, puis relancer")
+        r['okres'] = OKRESY.index(o)
         if r['do'] is not None and r['do'] < r['od']:
             sys.exit(f"période impossible : annonce du {r['ogl']} ({r['url']}) du {r['od']} au {r['do']}")
     return rows
@@ -234,6 +243,8 @@ def garde(nom, f):
         return f()
     try:
         return f()
+    except HorsPeriode:
+        raise
     except (Exception, SystemExit) as e:  # sys.exit des contrôles de cohérence compris
         print(f'::warning::{nom} : lecture impossible ({e}) ; dernière valeur conservée')
         return None

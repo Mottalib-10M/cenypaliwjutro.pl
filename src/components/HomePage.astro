@@ -15,7 +15,7 @@ import { t } from '../i18n/ui';
 import { helpers } from '../lib/helpers';
 import { P, type SourceKey } from '../lib/params';
 import { faqSchema, organizationSchema, websiteSchema, webPageSchema, webApplicationSchema } from '../lib/seo';
-import { OSTATNIA, POPRZEDNIA, LPG_ZL, WOB_OST } from '../lib/dane';
+import { OSTATNIA, POPRZEDNIA, LPG_ZL, WOB_OST, KONIEC_OKRESU } from '../lib/dane';
 import { NAST_OD, OST_DO, nastWidelki } from '../content/wspolne';
 import { lpg as lpgProps } from '../lib/tool-props';
 interface Props { lang: Locale }
@@ -47,7 +47,7 @@ const tarjetas = [
     <header class="mb-3">
       <h1 class="text-2xl font-bold text-navy-900 md:text-4xl">{x.h1}</h1>
       <p class="mt-1 text-base text-navy-700 md:mt-2 md:text-lg">{x.intro(H)}</p>
-      <JutroLinia client:load lang={lang} build={build} od={OSTATNIA.od} doDnia={OST_DO} ogl={OSTATNIA.ogl} ceny={OSTATNIA.brutto} widelki={widelki} lpg={lpgProps()} jutroHref={route('jutro', lang)} />
+      <JutroLinia client:load lang={lang} build={build} od={OSTATNIA.od} doDnia={OST_DO} ogl={OSTATNIA.ogl} ceny={OSTATNIA.brutto} widelki={widelki} lpg={lpgProps()} jutroHref={route('jutro', lang)} koniec={KONIEC_OKRESU} />
     </header>
     <Clamp text={resume} lang={lang} id="clamp-home" sentences={1} class="mb-4" />
   </div>

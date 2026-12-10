@@ -16,6 +16,8 @@ interface Props {
   lang: L; build: string; od: string; doDnia: string; ogl: string;
   ceny: Record<Paliwo, number>; widelki: Record<Paliwo, { lo: number; hi: number }>;
   lpg: { cena: number; tydzien: string }; jutroHref: string;
+  /** Dernier jour de la période de TVA réduite : au-delà, sans nouvelle annonce, plus de prix maximal. */
+  koniec: string;
 }
 
 const add1 = (iso: string) => { const d = new Date(`${iso}T12:00:00Z`); d.setUTCDate(d.getUTCDate() + 1); return d.toISOString().slice(0, 10); };
@@ -28,7 +30,7 @@ const DOP = ['niedzieli', 'poniedziałku', 'wtorku', 'środy', 'czwartku', 'pią
 const dop = (iso: string) => `${DOP[new Date(`${iso}T12:00:00Z`).getUTCDay()]} ${dzien(iso, 'pl', false)}`;
 const BIER = ['niedzielę', 'poniedziałek', 'wtorek', 'środę', 'czwartek', 'piątek', 'sobotę'];
 
-export default function JutroLinia({ lang, build, od, doDnia, ogl, ceny, widelki, lpg, jutroHref }: Props) {
+export default function JutroLinia({ lang, build, od, doDnia, ogl, ceny, widelki, lpg, jutroHref, koniec }: Props) {
   const [dzis, setDzis] = useState(build);
   useEffect(() => { const n = new Date(); setDzis(`${n.getFullYear()}-${String(n.getMonth() + 1).padStart(2, '0')}-${String(n.getDate()).padStart(2, '0')}`); }, []);
   const jutro = add1(dzis);
@@ -41,7 +43,10 @@ export default function JutroLinia({ lang, build, od, doDnia, ogl, ceny, widelki
     <>LPG (autogaz): bez prognozy, bo nie ma ceny maksymalnej; średnia z tygodnia {litr(lpg.cena, lang)}</>,
     <>LPG: no forecast (no cap); weekly average {litr(lpg.cena, lang)}</>);
   let glowa: string; let tresc: ReactNode;
-  if (znane) {
+  if (jutro > koniec) {
+    glowa = T(lang, `Jutro (${dzien(jutro, lang, true)}): bez ceny maksymalnej`, `Tomorrow (${dzien(jutro, lang, true)}): no maximum price`);
+    tresc = <>{T(lang, `Cena maksymalna obowiązuje tylko razem z obniżonym VAT na paliwa, ostatnio do ${dop(koniec)}. Przedłużenie ogłasza się w `, `A maximum price applies only together with the reduced fuel VAT, last until ${dzien(koniec, lang, true)}. Any extension is announced in `)}<a className="underline" href="https://www.gov.pl/web/energia/wiadomosci" target="_blank" rel="nofollow noopener noreferrer">{T(lang, 'komunikatach Ministerstwa Energii', 'Ministry of Energy notices')}</a>.{sep}{lpgTxt}.</>;
+  } else if (znane) {
     glowa = T(lang, `Jutro (${dzien(jutro, lang, true)}): ceny maksymalne już znane`, `Tomorrow (${dzien(jutro, lang, true)}): maximum prices already known`);
     tresc = <>{PAL.map((p, i) => <span key={p}>{i > 0 && sep}{NAZ[lang][p]} <strong className="tabular-nums">{litr(ceny[p], lang)}</strong></span>)}{sep}{lpgTxt}.{' '}
       {T(lang, `Ta sama cena co dziś (ogłoszenie z ${dzien(ogl, lang, false)}); zmiana od ${dop(nastOd)}.`, `Next change: ${dzien(nastOd, lang, true)}.`)}</>;

@@ -33,12 +33,20 @@ export const prog = (p: Paliwo) => prognoza(LISTA, p);
 export const BIEZACY_OKRES = OKRESY[OSTATNIA.okres ?? OKRESY.length - 1];
 export const wOkresie = (i: number) => LISTA.filter((o) => o.okres === i);
 
+/** Fin de la période de TVA réduite en cours ; après ce jour, sans annonce plus récente, il n'y a plus de prix maximal. */
+export const KONIEC_OKRESU = BIEZACY_OKRES.do;
+export const poOkresie = (dzien: string) => dzien > KONIEC_OKRESU;
+
 /* ——— Taxes (params-2026.json) ——— */
 const L = (zl1000: number) => zl1000 / 1000;
+/** Opłata paliwowa de l'année où vaut la dernière annonce (2027 : M.P. 2026 poz. 1132), pas toujours celle de 2026. */
+const ROK_2027 = OSTATNIA.od >= '2027-01-01';
+const OPL_PB = ROK_2027 ? P.oplata_paliwowa.pb_2027 : P.oplata_paliwowa.pb_2026;
+const OPL_ON = ROK_2027 ? P.oplata_paliwowa.on_2027 : P.oplata_paliwowa.on_2026;
 export const STAWKI_CPN: Record<Paliwo, Stawki> = {
-  pb95: { vat: P.vat.obnizony, akcyza: L(P.akcyza.pb_obnizona), oplata: L(P.oplata_paliwowa.pb_2026), marza: P.cena_maksymalna.koszty_operacyjne },
-  pb98: { vat: P.vat.obnizony, akcyza: L(P.akcyza.pb_obnizona), oplata: L(P.oplata_paliwowa.pb_2026), marza: P.cena_maksymalna.koszty_operacyjne },
-  on: { vat: P.vat.obnizony, akcyza: L(P.akcyza.on_obnizona), oplata: L(P.oplata_paliwowa.on_2026), marza: P.cena_maksymalna.koszty_operacyjne },
+  pb95: { vat: P.vat.obnizony, akcyza: L(P.akcyza.pb_obnizona), oplata: L(OPL_PB), marza: P.cena_maksymalna.koszty_operacyjne },
+  pb98: { vat: P.vat.obnizony, akcyza: L(P.akcyza.pb_obnizona), oplata: L(OPL_PB), marza: P.cena_maksymalna.koszty_operacyjne },
+  on: { vat: P.vat.obnizony, akcyza: L(P.akcyza.on_obnizona), oplata: L(OPL_ON), marza: P.cena_maksymalna.koszty_operacyjne },
 };
 export const STAWKI_2027: Record<Paliwo, Stawki> = {
   pb95: { vat: P.vat.podstawowy, akcyza: L(P.akcyza.pb_ustawowa), oplata: L(P.oplata_paliwowa.pb_2027), marza: P.cena_maksymalna.koszty_operacyjne },

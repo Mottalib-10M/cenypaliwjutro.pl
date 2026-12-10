@@ -26,6 +26,12 @@ export const eu = (k: string) => D.WOB.kraje.find((x) => x.k === k);
 export const euZl = (k: string, p: 'pb95' | 'on' | 'lpg') => { const v = eu(k)?.[p]; return v ? D.zlL(v) : null; };
 export const ranking = (p: 'pb95' | 'on') => [...D.WOB.kraje].filter((x) => x[p] != null).sort((a, b) => (a[p] as number) - (b[p] as number));
 export const miejscePL = (p: 'pb95' | 'on') => ranking(p).findIndex((x) => x.k === 'PL') + 1;
+/** Rang avant « najtańsza » / « cheapest » : vide au 1er rang (« 1. najtańszą » ne se dit pas, audit du 2026-12-10). */
+export const rangPL = (p: 'pb95' | 'on') => (miejscePL(p) === 1 ? '' : `${miejscePL(p)}. `);
+export const rangEN = (p: 'pb95' | 'on') => { const n = miejscePL(p); return n === 1 ? '' : `${n}${n === 2 ? 'nd' : n === 3 ? 'rd' : 'th'} `; };
+/** Pays de l'Union où l'essence 95 est moins chère que la moyenne polonaise, en toutes lettres. */
+export const tansiejPL = () => { const n = miejscePL('pb95') - 1; return n === 0 ? 'żaden kraj Unii nie miał tańszej benzyny 95' : n === 1 ? 'tańsza benzyna 95 była tylko w 1 kraju' : `tańsza benzyna 95 była tylko w ${n} krajach`; };
+export const tansiejEN = () => { const n = miejscePL('pb95') - 1; return n === 0 ? 'no EU country had cheaper petrol 95' : n === 1 ? 'only 1 country had cheaper petrol 95' : `only ${n} countries had cheaper petrol 95`; };
 export const ueZl = (p: 'pb95' | 'on') => D.zlL(D.WOB.ue[p] as number);
 /** Nombre d'annonces par période et nombre total de jours couverts par un prix maximal jusqu'à la dernière annonce. */
 export const nOkres = (i: number) => D.LISTA.filter((o) => o.okres === i).length;

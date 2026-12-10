@@ -1,6 +1,6 @@
 ---
 import PageLayout from '../../layouts/PageLayout.astro';
-import { CLARITY_ID, CONTACT_EMAIL, GA4_ID, LAST_UPDATED, SITE_NAMES } from '../../data/site-config';
+import { CLARITY_ID, CONTACT_EMAIL, GA4_ID, CONTENT_UPDATED, SITE_NAMES } from '../../data/site-config';
 import { route } from '../../i18n/routes';
 const lang = 'pl';
 const title = `Pliki cookie – ${SITE_NAMES[lang]}`;
@@ -25,6 +25,6 @@ const description = GA4_ID ? 'Tylko pliki cookie pomiaru oglądalności Google A
     {CLARITY_ID && (<><h2>Microsoft Clarity, bez plików cookie</h2><p>Stabilność stron mierzymy Microsoft Clarity w trybie bez plików cookie: jednorazowy identyfikator dla każdej odsłony, treść zamaskowana. Zablokowanie <code>clarity.ms</code> wyłącza pomiar.</p></>)}
     <h2>To, co wpisujesz</h2>
     <p>Obliczenia odbywają się w przeglądarce: to, co wpisujesz, nie jest wysyłane na serwer i znika po zamknięciu strony.</p>
-    <p>Pytania: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. Aktualizacja: {LAST_UPDATED}.</p>
+    <p>Pytania: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. Aktualizacja: {CONTENT_UPDATED}.</p>
   </div>
 </PageLayout>

@@ -1,0 +1,7 @@
+[
+  {"page": "/pl/ceny-paliw-2027/", "chiffre": "Prolongation ou fin de la TVA à 8 % et de l'accise réduite sur les carburants après le 31 décembre 2026", "source": "rozporządzenie du ministre des Finances, Dziennik Ustaw (https://api.sejm.gov.pl/eli/acts/DU/2026 puis /DU/2027)", "relireLe": "2026-12-17"},
+  {"page": "/pl/", "chiffre": "Existence d'un prix maximal à partir du 1er janvier 2027 (annonces du ministre de l'Énergie, période OKRESY de scripts/build-data.py)", "source": "Monitor Polski et gov.pl/web/energia/wiadomosci", "relireLe": "2026-12-30"},
+  {"page": "/en/", "chiffre": "Scenario of the 1 January 2027 price without extension of the CPN package (same item as /pl/ and /pl/ceny-paliw-2027/)", "source": "rozporządzenie du ministre des Finances, Dziennik Ustaw (https://api.sejm.gov.pl/eli/acts/DU/2026 puis /DU/2027)", "relireLe": "2026-12-17"},
+  {"page": "/pl/akcyza-i-podatki-w-cenie-paliwa/", "chiffre": "Opłata paliwowa 2027 (216,39 / 466,68 zł pour 1000 l) appliquée à la composition du litre dès le 1er janvier 2027 (automatique dans src/lib/dane.ts si le plafond continue)", "source": "M.P. 2026 poz. 1132", "relireLe": "2027-01-02"},
+  {"page": "/pl/ceny-paliw-2027/", "chiffre": "Accise légale 2027 (art. 89 ust. 1 : 1529 / 1160 zł pour 1000 l) : vérifier qu'aucune loi ne la change au 1er janvier", "source": "Dziennik Ustaw, ustawa o podatku akcyzowym", "relireLe": "2027-01-02"}
+]
