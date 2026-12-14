@@ -7,7 +7,7 @@
  */
 import { useEffect, useState, type ReactNode } from 'react';
 import StackedBar from '../ui/StackedBar';
-import { readParams, num, str, updateURL } from '../../lib/url-state';
+import { readParams, num, str, updateURL, lienPartage } from '../../lib/url-state';
 import { formatNumber, formatPercent } from '../../lib/format';
 
 export type L = 'pl' | 'en';
@@ -57,7 +57,7 @@ interface PanelProps {
 }
 export function ResultPanel({ lang, head, value, sub, rows, notes = [], bar, hyp, methodHref, copyText, children, alert }: PanelProps) {
   const [copied, setCopied] = useState(false);
-  const copy = () => { navigator.clipboard?.writeText(`${copyText} · ${window.location.href}`).then(() => { setCopied(true); setTimeout(() => setCopied(false), 1500); }); };
+  const copy = () => { navigator.clipboard?.writeText(`${copyText} · ${lienPartage()}`).then(() => { setCopied(true); setTimeout(() => setCopied(false), 1500); }); };
   const btn = 'rounded-lg border border-navy-300 bg-white px-3 py-2 font-medium text-navy-800 hover:bg-navy-50';
   return (
     <div aria-live="polite" data-resultat className="mt-6 rounded-xl border border-accent-200 bg-accent-50/60 p-4 sm:p-5 lg:sticky lg:top-20 lg:mt-0">
@@ -74,7 +74,7 @@ export function ResultPanel({ lang, head, value, sub, rows, notes = [], bar, hyp
       {hyp && <details className="mt-3 text-sm text-navy-700"><summary className="cursor-pointer font-medium">{T(lang, 'Założenia obliczenia', 'Assumptions')}</summary><p className="mt-2">{hyp} {methodHref && <a href={methodHref} className="underline">{T(lang, 'Metodologia i źródła', 'Method and sources')}</a>}</p></details>}
       <div className="no-print mt-4 flex flex-wrap gap-2 text-sm">
         <button type="button" onClick={copy} className={btn}>{copied ? T(lang, 'Skopiowano', 'Copied') : T(lang, 'Kopiuj wynik', 'Copy result')}</button>
-        <button type="button" onClick={() => navigator.clipboard?.writeText(window.location.href)} className={btn}>{T(lang, 'Link do udostępnienia', 'Share link')}</button>
+        <button type="button" onClick={() => navigator.clipboard?.writeText(lienPartage())} className={btn}>{T(lang, 'Link do udostępnienia', 'Share link')}</button>
         <button type="button" onClick={() => window.print()} className={btn}>{T(lang, 'Drukuj', 'Print')}</button>
       </div>
     </div>
