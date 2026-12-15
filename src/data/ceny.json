@@ -1,5 +1,5 @@
 {
-"odczyt": "2026-12-12",
+"odczyt": "2026-12-15",
 "okresy": [
 {
 "od": "2026-03-31",
@@ -2485,9 +2485,49 @@
 },
 "url": "https://api.sejm.gov.pl/eli/acts/MP/2026/1217/text.pdf",
 "od": "2026-12-11",
-"do": null,
+"do": "2026-12-11",
 "okres": 2,
 "ogl_dzien": "2026-12-10"
+},
+{
+"src": "mp",
+"poz": 1220,
+"ogl": "2026-12-11",
+"net": {
+"pb95": 5.48,
+"pb98": 6.03,
+"on": 6.41
+},
+"brutto": {
+"pb95": 5.92,
+"pb98": 6.51,
+"on": 6.92
+},
+"url": "https://api.sejm.gov.pl/eli/acts/MP/2026/1220/text.pdf",
+"od": "2026-12-12",
+"do": "2026-12-14",
+"okres": 2,
+"ogl_dzien": "2026-12-11"
+},
+{
+"src": "mp",
+"poz": 1224,
+"ogl": "2026-12-14",
+"net": {
+"pb95": 5.46,
+"pb98": 6.01,
+"on": 6.37
+},
+"brutto": {
+"pb95": 5.9,
+"pb98": 6.49,
+"on": 6.88
+},
+"url": "https://api.sejm.gov.pl/eli/acts/MP/2026/1224/text.pdf",
+"od": "2026-12-15",
+"do": null,
+"okres": 2,
+"ogl_dzien": "2026-12-14"
 }
 ]
 }
