@@ -2565,9 +2565,45 @@
 },
 "url": "https://api.sejm.gov.pl/eli/acts/MP/2026/1228/text.pdf",
 "od": "2026-12-17",
-"do": null,
+"do": "2026-12-17",
 "okres": 2,
 "ogl_dzien": "2026-12-16"
+},
+{
+"src": "mp",
+"poz": 1240,
+"ogl": "2026-12-17",
+"net": {
+"pb95": 5.43,
+"pb98": 6.02,
+"on": 6.32
+},
+"brutto": {
+"pb95": 5.87,
+"pb98": 6.5,
+"on": 6.82
+},
+"url": "https://api.sejm.gov.pl/eli/acts/MP/2026/1240/text.pdf",
+"od": "2026-12-18",
+"do": "2026-12-18",
+"okres": 2,
+"ogl_dzien": "2026-12-17"
+},
+{
+"src": "govpl",
+"poz": null,
+"ogl": "2026-12-18",
+"net": null,
+"brutto": {
+"pb95": 5.88,
+"pb98": 6.51,
+"on": 6.85
+},
+"url": "https://www.gov.pl/web/energia/maksymalna-cena-detaliczna-paliw-obowiazujaca-w-dniach-19-21-grudnia-2026-r",
+"od": "2026-12-19",
+"do": null,
+"okres": 2,
+"ogl_dzien": "2026-12-18"
 }
 ]
 }
