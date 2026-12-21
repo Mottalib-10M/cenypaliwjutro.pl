@@ -1,5 +1,5 @@
 {
-"odczyt": "2026-12-19",
+"odczyt": "2026-12-21",
 "okresy": [
 {
 "od": "2026-03-31",
@@ -2590,20 +2590,40 @@
 "ogl_dzien": "2026-12-17"
 },
 {
-"src": "govpl",
-"poz": null,
+"src": "mp",
+"poz": 1245,
 "ogl": "2026-12-18",
-"net": null,
+"net": {
+"pb95": 5.44,
+"pb98": 6.03,
+"on": 6.34
+},
 "brutto": {
 "pb95": 5.88,
 "pb98": 6.51,
 "on": 6.85
 },
-"url": "https://www.gov.pl/web/energia/maksymalna-cena-detaliczna-paliw-obowiazujaca-w-dniach-19-21-grudnia-2026-r",
+"url": "https://api.sejm.gov.pl/eli/acts/MP/2026/1245/text.pdf",
 "od": "2026-12-19",
-"do": null,
+"do": "2026-12-21",
 "okres": 2,
 "ogl_dzien": "2026-12-18"
+},
+{
+"src": "govpl",
+"poz": null,
+"ogl": "2026-12-21",
+"net": null,
+"brutto": {
+"pb95": 5.93,
+"pb98": 6.56,
+"on": 6.93
+},
+"url": "https://www.gov.pl/web/energia/maksymalna-cena-detaliczna-paliw-obowiazujaca-22-grudnia-2026-r",
+"od": "2026-12-22",
+"do": null,
+"okres": 2,
+"ogl_dzien": "2026-12-21"
 }
 ]
 }
