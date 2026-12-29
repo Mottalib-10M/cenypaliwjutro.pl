@@ -1,5 +1,5 @@
 {
-"odczyt": "2026-12-23",
+"odczyt": "2026-12-29",
 "okresy": [
 {
 "od": "2026-03-31",
@@ -2650,16 +2650,20 @@
 "ogl_dzien": "2026-12-22"
 },
 {
-"src": "govpl",
-"poz": null,
+"src": "mp",
+"poz": 1263,
 "ogl": "2026-12-23",
-"net": null,
+"net": {
+"pb95": 5.5,
+"pb98": 6.08,
+"on": 6.45
+},
 "brutto": {
 "pb95": 5.93,
 "pb98": 6.57,
 "on": 6.97
 },
-"url": "https://www.gov.pl/web/energia/maksymalna-cena-detaliczna-paliw-obowiazujaca-w-dniach-24-28-grudnia-2026-r",
+"url": "https://api.sejm.gov.pl/eli/acts/MP/2026/1263/text.pdf",
 "od": "2026-12-24",
 "do": null,
 "okres": 2,
