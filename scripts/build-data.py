@@ -37,11 +37,11 @@ FETCH = '--fetch' in sys.argv
 GARDER = '--garder' in sys.argv
 
 # Périodes de TVA réduite à 8 % (art. 146ej ustawy o VAT ; § 11, 11a, 11b, 11c du rozporządzenie du 9 décembre 2023,
-# Dz.U. 2026 poz. 417, 573, 642, 699, 771, 1095, 1288) : la cena maksymalna ne vaut que pendant ces périodes (art. 34a ust. 1).
+# Dz.U. 2026 poz. 417, 573, 642, 699, 771, 1095, 1288, 1803) : la cena maksymalna ne vaut que pendant ces périodes (art. 34a ust. 1).
 OKRESY = [
     {'od': '2026-03-31', 'do': '2026-06-30', 'akty': ['Dz.U. 2026 poz. 417', 'poz. 573', 'poz. 642', 'poz. 699', 'poz. 771']},
     {'od': '2026-08-17', 'do': '2026-08-31', 'akty': ['Dz.U. 2026 poz. 1095']},
-    {'od': '2026-10-03', 'do': '2026-12-31', 'akty': ['Dz.U. 2026 poz. 1288']},
+    {'od': '2026-10-03', 'do': '2027-01-31', 'akty': ['Dz.U. 2026 poz. 1288', 'poz. 1803']},
 ]
 
 
@@ -69,48 +69,54 @@ def day(s):
 
 # ---------------------------------------------------------------- 1. Monitor Polski
 def obwieszczenia():
-    lst = os.path.join(RAW, 'mp2026.json')
-    if FETCH:
-        curl('https://api.sejm.gov.pl/eli/acts/MP/2026', lst)
-    items = [i for i in json.load(open(lst))['items'] if 'maksymalnej ceny paliw' in i['title']]
+    items = []
+    for rok in range(2026, dt.date.today().year + 1):
+        lst = os.path.join(RAW, f'mp{rok}.json')
+        if FETCH:
+            curl(f'https://api.sejm.gov.pl/eli/acts/MP/{rok}', lst)
+        items += [dict(i, rok=rok) for i in json.load(open(lst))['items'] if 'maksymalnej ceny paliw' in i['title']]
     rows, amend = [], []
-    for i in sorted(items, key=lambda x: x['pos']):  # trié ensuite par date lue dans le texte
-        f = os.path.join(RAW, 'mp', f"{i['pos']}.pdf")
+    for i in sorted(items, key=lambda x: (x['rok'], x['pos'])):  # trié ensuite par date lue dans le texte
+        rok, akt = i['rok'], f"M.P. {i['rok']} poz. {i['pos']}"
+        url = f"https://api.sejm.gov.pl/eli/acts/MP/{rok}/{i['pos']}/text.pdf"
+        # Les numéros repartent de 1 chaque année : l'année est dans le nom du fichier (2026 garde les noms du cache).
+        f = os.path.join(RAW, 'mp', f"{i['pos']}.pdf" if rok == 2026 else f"{rok}-{i['pos']}.pdf")
         if FETCH and not os.path.exists(f):
-            curl(f"https://api.sejm.gov.pl/eli/acts/MP/2026/{i['pos']}/text.pdf", f)
+            curl(url, f)
         t = pdf_text(f)
         if 'zmieniające obwieszczenie' in i['title']:
             # Amending notice (M.P. 2026 poz. 1154): « w pkt 3 … w lit. a wyrazy „6,76 zł” zastępuje się wyrazami „6,96 zł” ».
-            tgt = re.search(r'\(M\.P\. poz\. (\d+)\)', t)
+            tgt = re.search(r'\(M\.P\.(?: z (\d{4}) r\.)? poz\. (\d+)\)', t)
             ch = re.findall(r'w lit\. ([ab]) wyrazy „(\d+,\d+) zł” zastępuje się wyrazami „(\d+,\d+) zł”', t)
             pk = re.findall(r'w pkt (\d)', t)
             if not tgt or not ch or len(set(pk)) != 1 or pk[0] not in '123':
-                sys.exit(f"M.P. 2026 poz. {i['pos']} : obwieszczenie zmieniające illisible")
-            amend.append((int(tgt.group(1)), ('pb95', 'pb98', 'on')[int(pk[0]) - 1], ch, i['pos']))
+                sys.exit(f"{akt} : obwieszczenie zmieniające illisible")
+            cible = f"https://api.sejm.gov.pl/eli/acts/MP/{tgt.group(1) or rok}/{tgt.group(2)}/text.pdf"
+            amend.append((cible, ('pb95', 'pb98', 'on')[int(pk[0]) - 1], ch, i['pos'], akt))
             continue
         v = re.findall(r'wynosi (\d+,\d+) zł za 1 dm3, b\) powiększona o podatek od towarów i usług wynosi (\d+,\d+) zł', t)
         if len(v) != 3:
-            sys.exit(f"M.P. 2026 poz. {i['pos']} : 3 prix attendus, {len(v)} lus")
+            sys.exit(f"{akt} : 3 prix attendus, {len(v)} lus")
         if 'art. 34a ust. 5' not in t:
-            sys.exit(f"M.P. 2026 poz. {i['pos']} : base légale art. 34a ust. 5 absente")
+            sys.exit(f"{akt} : base légale art. 34a ust. 5 absente")
         # Date de l'obwieszczenie lue dans le texte officiel (« z dnia 12 czerwca 2026 r. ») : la date d'annonce de
         # l'API ELI est parfois celle d'une autre position (poz. 552, 557, 601, 1036), ce qui faussait les périodes.
         z = re.search(r'OBWIESZCZENIE MINISTRA ENERGII\s*\d?\)?\s*z dnia (\d{1,2}) (\w+) (\d{4}) r\.', t)
         if not z or z.group(2) not in MOIS:
-            sys.exit(f"M.P. 2026 poz. {i['pos']} : date « z dnia … » illisible")
+            sys.exit(f"{akt} : date « z dnia … » illisible")
         ogl = f"{z.group(3)}-{MOIS[z.group(2)]:02d}-{int(z.group(1)):02d}"
         net = {k: pl_num(a) for k, (a, _) in zip(('pb95', 'pb98', 'on'), v)}
         gross = {k: pl_num(b) for k, (_, b) in zip(('pb95', 'pb98', 'on'), v)}
         rows.append({'src': 'mp', 'poz': i['pos'], 'ogl': ogl, 'net': net, 'brutto': gross,
-                     'url': f"https://api.sejm.gov.pl/eli/acts/MP/2026/{i['pos']}/text.pdf"})
-    for poz, k, ch, by in amend:
-        r = next((x for x in rows if x['poz'] == poz), None)
+                     'url': url})
+    for cible, k, ch, by, akt in amend:
+        r = next((x for x in rows if x['url'] == cible), None)
         if r is None:
-            sys.exit(f"M.P. 2026 poz. {by} : modifie poz. {poz}, absente")
+            sys.exit(f"{akt} : modifie {cible}, absente")
         for lit, avant, apres in ch:
             cle = 'net' if lit == 'a' else 'brutto'
             if abs(r[cle][k] - pl_num(avant)) > 1e-9:
-                sys.exit(f"M.P. 2026 poz. {by} : {k} {cle} attendu {avant}, lu {r[cle][k]}")
+                sys.exit(f"{akt} : {k} {cle} attendu {avant}, lu {r[cle][k]}")
             r[cle][k] = pl_num(apres)
         r['zmiana'] = by
     return sorted(rows, key=lambda r: (r['ogl'], r['poz']))
@@ -186,6 +192,7 @@ def ważność(rows):
                               "lire au Dziennik Ustaw le rozporządzenie qui prolonge la TVA à 8 % (https://api.sejm.gov.pl/eli/acts/DU/2027), "
                               "l'ajouter à OKRESY dans scripts/build-data.py, mettre à jour params-2026.json et YEAR, puis relancer")
         r['okres'] = OKRESY.index(o)
+        r['koniec'] = o['do']
         if r['do'] is not None and r['do'] < r['od']:
             sys.exit(f"période impossible : annonce du {r['ogl']} ({r['url']}) du {r['od']} au {r['do']}")
     return rows

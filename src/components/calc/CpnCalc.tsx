@@ -32,6 +32,6 @@ export default function CpnCalc({ lang, sklad, s2026bez, km: k0, spalanie, paliw
         { label: T(lang, 'Ta sama hurtowa bez CPN (VAT 23 %, pełna akcyza)', 'Same wholesale without the CPN (23% VAT, full excise)'), value: litr(bez, lang) },
         { label: T(lang, 'Litry rocznie', 'Litres a year'), value: `${nr(litry, lang)} l`, note: true },
       ]}
-      hyp={T(lang, 'Porównanie przy tej samej cenie hurtowej i tej samej marży 0,30 zł/l: zmieniają się tylko VAT (8 % zamiast 23 %) i akcyza (obniżona zamiast ustawowej). Opłata paliwowa 2026 bez zmian.', 'Comparison at the same wholesale price and the same PLN 0.30/l margin: only VAT (8% instead of 23%) and excise (reduced instead of statutory) change. The 2026 fuel levy is unchanged.')}
+      hyp={T(lang, 'Porównanie przy tej samej cenie hurtowej i tej samej marży 0,30 zł/l: zmieniają się tylko podatki, czyli VAT (8 % zamiast 23 %), a do 31 grudnia 2026 r. także akcyza (obniżona zamiast ustawowej).', 'Comparison at the same wholesale price and the same PLN 0.30/l margin: only the taxes change: VAT (8% instead of 23%) and, until 31 December 2026, excise (reduced instead of statutory).')}
       methodHref={methodHref} copyText={`CPN: ${zl(roznica * litry, lang, 0)}`} />} />;
 }

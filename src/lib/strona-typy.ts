@@ -35,8 +35,8 @@ export interface Helpers {
   miesiac: (ym: string) => string;
   table: (headers: string[], rows: Array<Array<string | number>>, caption?: string, align?: Array<'l' | 'r'>) => string;
   src: (key: SourceKey, text?: string) => string;
-  /** Lien vers le PDF d'une position du Monitor Polski 2026. */
-  mp: (poz: number) => string;
+  /** Lien vers le PDF d'une position du Monitor Polski (2026 par défaut). */
+  mp: (poz: number, rok?: string) => string;
   fn: (p: Paliwo | 'lpg') => string;
   D: typeof Dane;
 }

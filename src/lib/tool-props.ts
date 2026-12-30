@@ -1,5 +1,5 @@
 /** Props (build) de chaque calculateur, tirées des données officielles : un seul endroit pour les pages et l'accueil. */
-import { LISTA, OSTATNIA, POPRZEDNIA, OKRESY, WOB, WOB_OST, LPG_ZL, zlL, wobZl, maxWTygodniu, prog, widelki, skladOstatni, STAWKI_CPN, STAWKI_2027, mies, KRAJE_PL, PLN_ZA_EUR, type Paliwo } from './dane';
+import { LISTA, OSTATNIA, POPRZEDNIA, OKRESY, WOB, WOB_OST, LPG_ZL, zlL, wobZl, maxWTygodniu, prog, widelki, skladOstatni, STAWKI_CPN, STAWKI_2027, STAWKI_STYCZEN, mies, KRAJE_PL, PLN_ZA_EUR, type Paliwo } from './dane';
 import { ostatniDzienOtwartej } from './engine/ceny';
 import { P } from './params';
 
@@ -30,10 +30,10 @@ export function toolProps(tool: string) {
     case 'po2027':
     case 'cpn': return {
       sklad: per((p) => { const s = skladOstatni(p); return { brutto: s.brutto, netto: r4(s.netto), hurt: r4(s.hurt), akcyza: s.akcyza, oplata: r4(s.oplata), marza: s.marza, vat: s.vat }; }),
-      cpn: STAWKI_CPN, s2027: STAWKI_2027, s2026bez: per((p) => ({ ...STAWKI_2027[p], oplata: STAWKI_CPN[p].oplata })),
+      cpn: STAWKI_CPN, s2027: STAWKI_2027, sty: STAWKI_STYCZEN, s2026bez: per((p) => ({ ...STAWKI_2027[p], oplata: STAWKI_CPN[p].oplata })),
       poz: OSTATNIA.poz, ogl: OSTATNIA.ogl, litry: LITRY_MIES, km: P.przyklady.km_rok, spalanie: { pb95: P.przyklady.spalanie_pb, pb98: P.przyklady.spalanie_pb, on: P.przyklady.spalanie_on },
     };
-    case 'sklad': return { sklad: per((p) => { const s = skladOstatni(p); return { brutto: s.brutto, netto: r4(s.netto), hurt: r4(s.hurt), akcyza: s.akcyza, oplata: r4(s.oplata), marza: s.marza, vat: r4(s.vat) }; }), poz: OSTATNIA.poz, ogl: OSTATNIA.ogl, litry: Math.round((P.przyklady.km_rok * P.przyklady.spalanie_pb) / 100) };
+    case 'sklad': return { sklad: per((p) => { const s = skladOstatni(p); return { brutto: s.brutto, netto: r4(s.netto), hurt: r4(s.hurt), akcyza: s.akcyza, oplata: r4(s.oplata), marza: s.marza, vat: r4(s.vat) }; }), poz: OSTATNIA.poz, ogl: OSTATNIA.ogl, url: OSTATNIA.url, rok: OSTATNIA.od.slice(0, 4), litry: Math.round((P.przyklady.km_rok * P.przyklady.spalanie_pb) / 100) };
     case 'trasa': return { ceny: { ...OSTATNIA.brutto, lpg: r2(LPG_ZL) }, km: P.przyklady.trasa_km, spalanie: { pb95: P.przyklady.spalanie_pb, pb98: P.przyklady.spalanie_pb, on: P.przyklady.spalanie_on, lpg: P.przyklady.spalanie_lpg } };
     case 'europa': return {
       tydzien: WOB.tydzien, kurs: r4(PLN_ZA_EUR),
@@ -41,7 +41,7 @@ export function toolProps(tool: string) {
       bak: P.przyklady.bak_l,
     };
     case 'historia': return { mies: per((p) => mies(p).map((m) => [m.m, r2(m.srednia), m.min, m.max, m.n] as [string, number, number, number, number])), wiersze: wiersze() };
-    case 'kontrola': return { wiersze: wiersze(), pierwszy: LISTA[0].od, ost: ostatnia(), kara: P.cena_maksymalna.kara_max };
+    case 'kontrola': return { wiersze: wiersze(), pierwszy: LISTA[0].od, koniec: OKRESY[OKRESY.length - 1].do, ost: ostatnia(), kara: P.cena_maksymalna.kara_max };
     case 'srednia': {
       const tyg = WOB.pl.filter((w) => w.d >= '2026-03-30').map((w) => { const z = wobZl(w); return { d: w.d, pb95: r2(z.pb95), on: r2(z.on), lpg: r2(z.lpg), max95: maxWTygodniu(w.d, 'pb95'), maxOn: maxWTygodniu(w.d, 'on') }; });
       return { tyg };

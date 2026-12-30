@@ -5,6 +5,7 @@
  * - `ResultPanel` : chiffre principal, lignes, barre, hypothèses, copier / partager / imprimer.
  * - `Frame` : formulaire à gauche, résultat à droite (empilés sur téléphone).
  */
+import { rokMP } from '../../lib/engine/ceny';
 import { useEffect, useState, type ReactNode } from 'react';
 import StackedBar from '../ui/StackedBar';
 import { readParams, num, str, updateURL, lienPartage } from '../../lib/url-state';
@@ -127,5 +128,5 @@ export function DateField({ id, label, value, onChange, min, max, help, lang = '
 
 /** Mention sous un résultat : d'où vient le chiffre (position du Monitor Polski ou communiqué gov.pl). */
 export function Zrodlo({ lang, poz, url, ogl }: { lang: L; poz: number | null; url: string; ogl: string }) {
-  return <p className="mt-3 text-xs text-navy-600">{T(lang, 'Źródło: ', 'Source: ')}<a className="underline" href={url} target="_blank" rel="nofollow noopener noreferrer">{poz ? `Monitor Polski 2026 ${T(lang, 'poz.', 'item')} ${poz}` : T(lang, 'komunikat Ministerstwa Energii na gov.pl', 'Ministry of Energy announcement on gov.pl')}</a>{T(lang, `, ogłoszenie z ${dzien(ogl, lang, false, true)}`, `, announced on ${dzien(ogl, lang, false, true)}`)}</p>;
+  return <p className="mt-3 text-xs text-navy-600">{T(lang, 'Źródło: ', 'Source: ')}<a className="underline" href={url} target="_blank" rel="nofollow noopener noreferrer">{poz ? `Monitor Polski ${rokMP(url)} ${T(lang, 'poz.', 'item')} ${poz}` : T(lang, 'komunikat Ministerstwa Energii na gov.pl', 'Ministry of Energy announcement on gov.pl')}</a>{T(lang, `, ogłoszenie z ${dzien(ogl, lang, false, true)}`, `, announced on ${dzien(ogl, lang, false, true)}`)}</p>;
 }

@@ -35,7 +35,7 @@ ${h.table(['Składnik na litrze', h.fn('pb95'), h.fn('pb98'), h.fn('on')], [
       ['Podatki i opłaty razem, % ceny', ...PAL.map((p) => h.pct(podatki(p) / sk(p).brutto))],
     ], `Ogłoszenie z ${h.date(h.D.OSTATNIA.ogl)}`, ['l', 'r', 'r', 'r'])}
 <h2>Stawki akcyzy</h2>
-<p>Ustawa o podatku akcyzowym przewiduje ${h.zl(P.akcyza.pb_ustawowa)} za 1000 litrów benzyny i ${h.zl(P.akcyza.on_ustawowa)} za 1000 litrów oleju napędowego. Rozporządzenie Ministra Finansów (w źródłach na dole strony) obniża je do ${h.zl(P.akcyza.pb_obnizona)} i ${h.zl(P.akcyza.on_obnizona)} do ${h.dateK(P.akcyza.obnizona_do)} Po tym dniu, bez przedłużenia, wraca stawka ustawowa: strona ${h.a('po2027', 'ceny paliw 2027')} liczy skutki.</p>`,
+<p>Ustawa o podatku akcyzowym przewiduje ${h.zl(P.akcyza.pb_ustawowa)} za 1000 litrów benzyny i ${h.zl(P.akcyza.on_ustawowa)} za 1000 litrów oleju napędowego. Rozporządzenie Ministra Finansów (w źródłach na dole strony) obniża je do ${h.zl(P.akcyza.pb_obnizona)} i ${h.zl(P.akcyza.on_obnizona)} do ${h.dateK(P.akcyza.obnizona_do)} Od 1 stycznia 2027 r. obowiązuje znów stawka ustawowa (${h.src('mfCpn', 'Ministerstwo Finansów')}): strona ${h.a('po2027', 'ceny paliw 2027')} liczy skutki.</p>`,
   },
   en: {
     slug: 'fuel-tax-breakdown', nav: 'Fuel tax breakdown', card: 'How much of a litre is excise, fuel levy and VAT, and how much is fuel.',
@@ -64,6 +64,6 @@ ${h.table(['Part of a litre', h.fn('pb95'), h.fn('pb98'), h.fn('on')], [
       ['Tax share', ...PAL.map((p) => h.pct(podatki(p) / sk(p).brutto))],
     ], `Notice of ${h.date(h.D.OSTATNIA.ogl)}`, ['l', 'r', 'r', 'r'])}
 <h2>Excise rates</h2>
-<p>The Excise Act (Article 89(1)) sets PLN ${h.num(P.akcyza.pb_ustawowa)} per 1,000 litres of petrol and PLN ${h.num(P.akcyza.on_ustawowa)} per 1,000 litres of diesel. A Finance Minister regulation (Journal of Laws 2026 item 1289) cuts them to PLN ${h.num(P.akcyza.pb_obnizona)} and PLN ${h.num(P.akcyza.on_obnizona)} until ${h.dateK(P.akcyza.obnizona_do)} After that, without an extension, the statutory rate returns: the ${h.a('po2027', 'fuel prices 2027')} page works out the effect.</p>`,
+<p>The Excise Act (Article 89(1)) sets PLN ${h.num(P.akcyza.pb_ustawowa)} per 1,000 litres of petrol and PLN ${h.num(P.akcyza.on_ustawowa)} per 1,000 litres of diesel. A Finance Minister regulation (Journal of Laws 2026 item 1289) cuts them to PLN ${h.num(P.akcyza.pb_obnizona)} and PLN ${h.num(P.akcyza.on_obnizona)} until ${h.dateK(P.akcyza.obnizona_do)} From 1 January 2027 the statutory rate applies again (${h.src('mfCpn', 'Ministry of Finance')}): the ${h.a('po2027', 'fuel prices 2027')} page works out the effect.</p>`,
   },
 });

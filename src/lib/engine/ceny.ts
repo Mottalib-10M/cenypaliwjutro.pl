@@ -10,7 +10,7 @@ export const PALIWA: Paliwo[] = ['pb95', 'pb98', 'on'];
 export type Trio = Record<Paliwo, number>;
 export interface Obwieszczenie {
   src: 'mp' | 'govpl';
-  /** Position au Monitor Polski 2026 (null : annonce du ministère pas encore indexée par l'API ELI). */
+  /** Position au Monitor Polski, année dans `url` (null : annonce du ministère pas encore indexée par l'API ELI). */
   poz: number | null;
   /** Jour de l'annonce (AAAA-MM-JJ). */
   ogl: string;
@@ -22,6 +22,8 @@ export interface Obwieszczenie {
   od: string;
   do: string | null;
   okres: number | null;
+  /** Dernier jour de la période de TVA réduite : la cena ne vaut jamais au-delà (art. 34a ust. 1). */
+  koniec?: string;
 }
 export interface Okres { od: string; do: string; akty: string[] }
 
@@ -47,13 +49,20 @@ export function naDzien(lista: Obwieszczenie[], dzien: string): Obwieszczenie | 
   return null;
 }
 
+/** Année du Monitor Polski, lue dans l'adresse de la position (« …/MP/2027/15/text.pdf »). */
+export const rokMP = (url: string) => url.match(/\/MP\/(\d{4})\//)?.[1] ?? '';
+
+/** Jours fériés tombant en semaine (ustawa o dniach wolnych od pracy).
+ *  shortcut: liste jusqu'à fin 2027, à prolonger si le prix maximal existe encore en 2028. */
+const SWIETA = ['2026-12-24', '2026-12-25', '2027-01-01', '2027-01-06', '2027-03-29', '2027-05-03', '2027-05-27', '2027-11-01', '2027-11-11', '2027-12-24'];
+
 /** Dernier jour couvert à coup sûr par la dernière annonce : son premier jour, prolongé du week-end qui le suit
- *  (une annonce publiée un vendredi vaut samedi, dimanche et lundi). Les jours fériés ne sont pas connus du moteur :
- *  la page le dit et renvoie au Monitor Polski. */
+ *  et des jours fériés (une annonce publiée un vendredi vaut samedi, dimanche et lundi ; celle du 31 décembre 2026
+ *  vaut du 1er au 4 janvier 2027), sans dépasser la fin de la période de TVA réduite. */
 export function ostatniDzienOtwartej(o: Obwieszczenie): string {
   let d = o.od;
-  while (dzienTygodnia(d) === 6 || dzienTygodnia(d) === 0) d = addDays(d, 1);
-  return d;
+  while (dzienTygodnia(d) === 6 || dzienTygodnia(d) === 0 || SWIETA.includes(d)) d = addDays(d, 1);
+  return o.koniec && d > o.koniec ? o.koniec : d;
 }
 
 export const zmiana = (a: Obwieszczenie, b: Obwieszczenie, p: Paliwo) => Math.round((b.brutto[p] - a.brutto[p]) * 100) / 100;

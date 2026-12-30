@@ -34,7 +34,7 @@ export function helpers(lang: Locale): Helpers {
     dzienD: (iso) => dzienDop(iso, lang),
     miesiac: (ym) => new Date(`${ym}-15T12:00:00Z`).toLocaleDateString(lang === 'pl' ? 'pl-PL' : 'en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' }),
     src: (key: SourceKey, text?: string) => { const s = P.sources[key]; return `<a href="${s.url}" target="_blank" rel="nofollow noopener noreferrer">${text ?? s.label[lang]}</a>`; },
-    mp: (poz) => `<a href="https://api.sejm.gov.pl/eli/acts/MP/2026/${poz}/text.pdf" target="_blank" rel="nofollow noopener noreferrer">Monitor Polski 2026, ${lang === 'pl' ? 'poz.' : 'item'} ${poz}</a>`,
+    mp: (poz, rok = '2026') => `<a href="https://api.sejm.gov.pl/eli/acts/MP/${rok}/${poz}/text.pdf" target="_blank" rel="nofollow noopener noreferrer">Monitor Polski ${rok}, ${lang === 'pl' ? 'poz.' : 'item'} ${poz}</a>`,
     fn: (p) => D.NAZWA[lang][p],
     table: (headers, rows, caption, align = []) => {
       const al = (i: number) => (align[i] === 'r' ? 'text-right' : 'text-left');

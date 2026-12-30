@@ -43,15 +43,24 @@ const L = (zl1000: number) => zl1000 / 1000;
 const ROK_2027 = OSTATNIA.od >= '2027-01-01';
 const OPL_PB = ROK_2027 ? P.oplata_paliwowa.pb_2027 : P.oplata_paliwowa.pb_2026;
 const OPL_ON = ROK_2027 ? P.oplata_paliwowa.on_2027 : P.oplata_paliwowa.on_2026;
+/** Accise réduite jusqu'au 31 décembre 2026 (Dz.U. 2026 poz. 1289), statutaire ensuite : seule la TVA à 8 % est prolongée (poz. 1803). */
+const AKC_PB = ROK_2027 ? P.akcyza.pb_ustawowa : P.akcyza.pb_obnizona;
+const AKC_ON = ROK_2027 ? P.akcyza.on_ustawowa : P.akcyza.on_obnizona;
 export const STAWKI_CPN: Record<Paliwo, Stawki> = {
-  pb95: { vat: P.vat.obnizony, akcyza: L(P.akcyza.pb_obnizona), oplata: L(OPL_PB), marza: P.cena_maksymalna.koszty_operacyjne },
-  pb98: { vat: P.vat.obnizony, akcyza: L(P.akcyza.pb_obnizona), oplata: L(OPL_PB), marza: P.cena_maksymalna.koszty_operacyjne },
-  on: { vat: P.vat.obnizony, akcyza: L(P.akcyza.on_obnizona), oplata: L(OPL_ON), marza: P.cena_maksymalna.koszty_operacyjne },
+  pb95: { vat: P.vat.obnizony, akcyza: L(AKC_PB), oplata: L(OPL_PB), marza: P.cena_maksymalna.koszty_operacyjne },
+  pb98: { vat: P.vat.obnizony, akcyza: L(AKC_PB), oplata: L(OPL_PB), marza: P.cena_maksymalna.koszty_operacyjne },
+  on: { vat: P.vat.obnizony, akcyza: L(AKC_ON), oplata: L(OPL_ON), marza: P.cena_maksymalna.koszty_operacyjne },
 };
 export const STAWKI_2027: Record<Paliwo, Stawki> = {
   pb95: { vat: P.vat.podstawowy, akcyza: L(P.akcyza.pb_ustawowa), oplata: L(P.oplata_paliwowa.pb_2027), marza: P.cena_maksymalna.koszty_operacyjne },
   pb98: { vat: P.vat.podstawowy, akcyza: L(P.akcyza.pb_ustawowa), oplata: L(P.oplata_paliwowa.pb_2027), marza: P.cena_maksymalna.koszty_operacyjne },
   on: { vat: P.vat.podstawowy, akcyza: L(P.akcyza.on_ustawowa), oplata: L(P.oplata_paliwowa.on_2027), marza: P.cena_maksymalna.koszty_operacyjne },
+};
+/** 1er-31 janvier 2027 : TVA 8 %, accise statutaire, opłata 2027, prix maximal maintenu. */
+export const STAWKI_STYCZEN: Record<Paliwo, Stawki> = {
+  pb95: { ...STAWKI_2027.pb95, vat: P.vat.obnizony },
+  pb98: { ...STAWKI_2027.pb98, vat: P.vat.obnizony },
+  on: { ...STAWKI_2027.on, vat: P.vat.obnizony },
 };
 /** Composition du prix maximal en vigueur (le même partout sur le site, test naïf du 2026-11-14) : netto officiel
  *  quand l'annonce est déjà au Monitor Polski, sinon netto = prix TTC ÷ (1 + TVA 8 %), formule de l'art. 34a ust. 2. */

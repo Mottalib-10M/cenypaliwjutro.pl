@@ -1,18 +1,19 @@
-/** Scénario après la fin du CPN (1er janvier 2027) : même prix de gros, TVA 23 %, accise pleine, opłata 2027. */
+/** Scénario après la fin du CPN (1er février 2027 si la TVA à 8 % n'est pas prolongée) et janvier 2027 : même prix de gros, TVA 23 %, accise pleine, opłata 2027. */
 import NumberField from '../ui/NumberField';
 import SelectField from '../ui/SelectField';
 import { Frame, ResultPanel, T, zl, litr, gr, opcje, useStan, NAZWY, nr, dzien, pct, type L, type Paliwo } from './kit';
 import { cenaZ, type Stawki } from '../../lib/engine/podatki';
 
 export type Skl = { brutto: number; netto: number; hurt: number; akcyza: number; oplata: number; marza: number; vat: number };
-interface Props { lang: L; sklad: Record<Paliwo, Skl>; cpn: Record<Paliwo, Stawki>; s2027: Record<Paliwo, Stawki>; poz: number | null; ogl: string; litry?: number; paliwo?: Paliwo; methodHref?: string }
+interface Props { lang: L; sklad: Record<Paliwo, Skl>; cpn: Record<Paliwo, Stawki>; s2027: Record<Paliwo, Stawki>; sty: Record<Paliwo, Stawki>; poz: number | null; ogl: string; litry?: number; paliwo?: Paliwo; methodHref?: string }
 
-export default function Po2027Calc({ lang, sklad, s2027, ogl, litry: l0 = 80, paliwo = 'pb95', methodHref }: Props) {
+export default function Po2027Calc({ lang, sklad, s2027, sty, ogl, litry: l0 = 80, paliwo = 'pb95', methodHref }: Props) {
   const [v, set] = useStan({ p: paliwo as string, h: sklad[paliwo].hurt, m: s2027[paliwo].marza, l: l0 });
   const p = (['pb95', 'pb98', 'on'].includes(v.p as string) ? v.p : 'pb95') as Paliwo;
   const h = v.h as number, m = v.m as number, l = v.l as number;
   const s = s2027[p];
   const cena = Math.round(cenaZ(h, { ...s, marza: m }) * 100) / 100;
+  const wStyczniu = Math.round(cenaZ(h, { ...sty[p], marza: m }) * 100) / 100;
   const teraz = sklad[p].brutto;
   const form = (
     <>
@@ -28,9 +29,10 @@ export default function Po2027Calc({ lang, sklad, s2027, ogl, litry: l0 = 80, pa
     </>
   );
   return <Frame form={form} result={
-    <ResultPanel lang={lang} head={T(lang, `${NAZWY.pl[p]} od 1 stycznia 2027 r., jeśli CPN wygaśnie`, `${NAZWY.en[p]} from 1 January 2027 if the CPN lapses`)} value={litr(cena, lang)}
+    <ResultPanel lang={lang} head={T(lang, `${NAZWY.pl[p]} od 1 lutego 2027 r., jeśli wróci VAT 23 %`, `${NAZWY.en[p]} from 1 February 2027 if 23% VAT returns`)} value={litr(cena, lang)}
       sub={T(lang, `${gr(cena - teraz, lang)} wobec dzisiejszej ceny maksymalnej ${litr(teraz, lang)}`, `${gr(cena - teraz, lang)} against the latest maximum price of ${litr(teraz, lang)}`)}
       rows={[
+        { label: T(lang, 'Styczeń 2027: VAT 8 %, pełna akcyza', 'January 2027: 8% VAT, full excise'), value: litr(wStyczniu, lang), strong: true },
         { label: T(lang, `${nr(l, lang)} l miesięcznie: więcej o`, `${nr(l, lang)} l a month: more by`), value: zl((cena - teraz) * l, lang, 0), strong: true },
         { label: T(lang, 'Akcyza (stawka ustawowa)', 'Excise (statutory rate)'), value: litr(s.akcyza, lang) },
         { label: T(lang, 'Opłata paliwowa 2027', '2027 fuel levy'), value: litr(s.oplata, lang) },

@@ -7,7 +7,7 @@
   "vat": {
     "obnizony": 0.08,
     "podstawowy": 0.23,
-    "_zrodlo": "Rozporządzenie MFiG z 2 października 2026 r. (Dz.U. 2026 poz. 1288), § 11c : 8 % od 3 października do 31 grudnia 2026 r. ; poza tym okresem stawka podstawowa 23 % ustawy o VAT"
+    "_zrodlo": "Rozporządzenie MFiG z 2 października 2026 r. (Dz.U. 2026 poz. 1288), § 11c : 8 % od 3 października 2026 r. do 31 stycznia 2027 r. (przedłużenie : Dz.U. 2026 poz. 1803, lu le 2026-12-30) ; poza tym okresem stawka podstawowa 23 % ustawy o VAT"
   },
   "akcyza": {
     "_jednostka": "zł za 1000 litrów",
@@ -17,7 +17,7 @@
     "obnizona_do": "2026-12-31",
     "pb_ustawowa": 1529,
     "on_ustawowa": 1160,
-    "_zrodlo": "Rozporządzenie MFiG z 2 października 2026 r. (Dz.U. 2026 poz. 1289), § 1 ; art. 89 ust. 1 pkt 2 i 6 ustawy o podatku akcyzowym (Dz.U. 2026 poz. 412)"
+    "_zrodlo": "Rozporządzenie MFiG z 2 października 2026 r. (Dz.U. 2026 poz. 1289), § 1 ; art. 89 ust. 1 pkt 2 i 6 ustawy o podatku akcyzowym (Dz.U. 2026 poz. 412) ; od 1 stycznia 2027 r. stawki ustawowe, bez przedłużenia (Ministerstwo Finansów, 29.12.2026)"
   },
   "oplata_paliwowa": {
     "_jednostka": "zł za 1000 litrów",
@@ -72,7 +72,21 @@
         "en": "Finance Minister regulation of 2 October 2026 (Journal of Laws 2026 item 1288): 8% VAT on fuel until 31 December 2026"
       }
     },
-    "akcyza1289": {
+    "vat1803": {
+   "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/1803/text.pdf",
+   "label": {
+    "pl": "Rozporządzenie Ministra Finansów i Gospodarki z 29 grudnia 2026 r. (Dziennik Ustaw 2026, poz. 1803): VAT 8 % na paliwa do 31 stycznia 2027 r.",
+    "en": "Finance Minister regulation of 29 December 2026 (Journal of Laws 2026 item 1803): 8% VAT on fuel until 31 January 2027"
+   }
+  },
+  "mfCpn": {
+   "url": "https://www.gov.pl/web/finanse/program-cpn-nizszy-vat-na-paliwa-zostaje-utrzymany",
+   "label": {
+    "pl": "Ministerstwo Finansów, 29 grudnia 2026 r.: niższy VAT na paliwa utrzymany, od 1 stycznia 2027 r. standardowe stawki akcyzy",
+    "en": "Ministry of Finance, 29 December 2026: lower VAT on fuel kept, standard excise rates from 1 January 2027"
+   }
+  },
+  "akcyza1289": {
       "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/1289/text.pdf",
       "label": {
         "pl": "Rozporządzenie Ministra Finansów i Gospodarki z 2 października 2026 r. (Dziennik Ustaw 2026, poz. 1289): obniżona akcyza na benzynę i olej napędowy",

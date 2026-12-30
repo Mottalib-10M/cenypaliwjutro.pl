@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { LISTA, OSTATNIA, prog, skladOstatni, STAWKI_2027, zlL, WOB_OST, maxWTygodniu } from '../src/lib/dane';
-import { naDzien, ostatniDzienOtwartej } from '../src/lib/engine/ceny';
+import { LISTA, OSTATNIA, prog, skladOstatni, STAWKI_2027, STAWKI_STYCZEN, zlL, WOB_OST, maxWTygodniu } from '../src/lib/dane';
+import { naDzien, ostatniDzienOtwartej, rokMP } from '../src/lib/engine/ceny';
 import { scenariusz, cenaZ } from '../src/lib/engine/podatki';
 import { rocznie, trasa, lpg, kontrola } from '../src/lib/engine/koszty';
 
@@ -36,6 +36,17 @@ describe('annonces du Monitor Polski', () => {
     expect(o.do ?? ostatniDzienOtwartej(o)).toBe('2026-11-16');
     expect(OSTATNIA.ogl >= '2026-11-13').toBe(true);
   });
+  it('jours fériés et fin de période : 31 décembre, 5 janvier, 29 janvier 2027', () => {
+    const o = (od: string) => ({ ...OSTATNIA, od, do: null, koniec: '2027-01-31' });
+    expect(ostatniDzienOtwartej(o('2027-01-01'))).toBe('2027-01-04');
+    expect(ostatniDzienOtwartej(o('2027-01-06'))).toBe('2027-01-07');
+    expect(ostatniDzienOtwartej(o('2027-01-30'))).toBe('2027-01-31');
+    expect(rokMP('/eli/acts/MP/2027/15/text.pdf')).toBe('2027');
+    // Du 1er au 4 janvier 2027, l'annonce du 31 décembre s'applique chaque jour ; le 5, il en faut une nouvelle.
+    const lista = [{ ...OSTATNIA, od: '2026-12-31', do: '2026-12-31' }, { ...o('2027-01-01'), ogl: '2026-12-31' }];
+    for (const d of ['2027-01-01', '2027-01-02', '2027-01-03', '2027-01-04']) expect(naDzien(lista, d)?.ogl, d).toBe('2026-12-31');
+    expect(naDzien(lista, '2027-01-05')).toBeNull();
+  });
   it('date lue dans le texte officiel, jamais de période qui finit avant de commencer (test naïf du 2026-11-14)', () => {
     for (const o of LISTA) if (o.do !== null) expect(o.do >= o.od).toBe(true);
     // poz. 1034 (23 octobre) : 24-26 octobre ; poz. 1036 (26 octobre) : 27 octobre ; poz. 601 (12 juin) : 13-15 juin
@@ -50,13 +61,15 @@ describe('taxes et scénario après le CPN', () => {
   it('composition du litre : la somme refait le netto', () => {
     const s = skladOstatni('pb95');
     expect(s.hurt + s.akcyza + s.oplata + s.marza).toBeCloseTo(s.netto, 6);
-    expect(s.akcyza).toBeCloseTo(1.239, 6);
+    expect(s.akcyza).toBeCloseTo(OSTATNIA.od >= '2027-01-01' ? 1.529 : 1.239, 6); // Dz.U. 2026 poz. 1289 : accise réduite jusqu'au 31-12-2026
   });
   it('même prix de gros avec TVA 23 %, accise pleine et opłata 2027 : plus cher', () => {
     const s = skladOstatni('pb95');
     const r = scenariusz(s, STAWKI_2027.pb95, 50);
     expect(r.cena).toBeCloseTo((s.hurt + 1.529 + 0.21639 + 0.3) * 1.23, 6);
-    expect(r.roznica).toBeGreaterThan(1);
+    expect(r.roznica).toBeGreaterThan(0.5);
+    // janvier 2027 : TVA 8 % prolongée (Dz.U. 2026 poz. 1803), accise pleine
+    expect(cenaZ(s.hurt, STAWKI_STYCZEN.pb95)).toBeCloseTo((s.hurt + 1.529 + 0.21639 + 0.3) * 1.08, 6);
     expect(cenaZ(1, { vat: 0.23, akcyza: 0, oplata: 0, marza: 0 })).toBeCloseTo(1.23, 9);
   });
 });

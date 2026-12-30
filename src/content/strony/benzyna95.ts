@@ -1,5 +1,5 @@
 import { defineStrona } from '../../lib/strona-typy';
-import { O, zm, kiedy, rok, EX, po2027, sk } from '../wspolne';
+import { O, zm, kiedy, rok, EX, po2027, styczen, sk } from '../wspolne';
 import { rocznie } from '../../lib/engine/koszty';
 
 export default defineStrona({
@@ -19,7 +19,7 @@ export default defineStrona({
     faqs: (h) => [
       { q: 'Czy benzyna 95 E10 (z bioetanolem) kosztuje tyle samo?', a: 'Tak. Od 2024 r. standardowa benzyna 95 na polskich stacjach to E10, z dodatkiem do 10 % bioetanolu, i właśnie jej dotyczy cena maksymalna. Starsze samochody, które nie tolerują E10, mogą tankować benzynę 98, sprzedawaną jako E5; jej limit jest wyższy.' },
       { q: 'Ile kosztuje 1 km jazdy na benzynie 95?', a: `Przy spalaniu ${h.num(EX.spalanie_pb, 1)} l/100 km i dzisiejszym limicie ${h.l(O.brutto.pb95)} kilometr kosztuje ${h.zl(rok('pb95').naKm, 2)}, a 100 km ${h.zl(rok('pb95').na100, 2)}. Wpisz swoje spalanie w kalkulator, bo różnica między małym autem miejskim a SUV-em to często dwukrotność. Koszt kilometra rośnie proporcjonalnie do spalania i ceny litra.` },
-      { q: 'Ile będzie kosztować benzyna 95 w 2027 r.?', a: `Jeśli pakiet „Ceny Paliw Niżej” (CPN) wygaśnie, a hurt się nie zmieni, około ${h.l(po2027('pb95'))}, czyli o ${h.gr(po2027('pb95') - sk('pb95').brutto)} więcej na litrze. To scenariusz z VAT 23 % i pełną akcyzą, a nie prognoza rynku; liczy go strona ${h.a('po2027', 'ceny paliw 2027')}. Wyższy hurt w styczniu zwiększyłby tę różnicę.` },
+      { q: 'Ile będzie kosztować benzyna 95 w 2027 r.?', a: `Jeśli hurt się nie zmieni, w styczniu około ${h.l(styczen('pb95'))}: VAT zostaje na poziomie 8 %, ale wraca pełna akcyza. Od 1 lutego, jeśli wróci VAT 23 %, około ${h.l(po2027('pb95'))}. To scenariusz, a nie prognoza rynku; liczy go strona ${h.a('po2027', 'ceny paliw 2027')}. Wyższy hurt w styczniu zwiększyłby tę różnicę.` },
       { q: 'Czy na stacji benzyna 95 może być tańsza niż limit?', a: `Tak, limit to cena najwyższa. Średnia z biuletynu Komisji Europejskiej pokazuje, że w wielu tygodniach przeciętna cena była nieco niższa niż cena maksymalna. Porównanie tydzień po tygodniu znajdziesz na stronie ${h.a('srednia', 'średnie ceny paliw')}. Taniej często sprzedają stacje przy marketach i duże sieci, które konkurują ceną.` },
     ],
     body: (h) => {
@@ -47,7 +47,7 @@ ${h.table(['Miesiąc', 'Średnia', 'Najniższa', 'Najwyższa', 'Ogłoszenia'], m
     faqs: (h) => [
       { q: 'Does E10 petrol 95 cost the same?', a: 'Yes. Since 2024 standard petrol 95 at Polish stations is E10, with up to 10% bioethanol, and that is the fuel the maximum price covers. Older cars that cannot take E10 can use petrol 98, sold as E5; its cap is higher.' },
       { q: 'What does 1 km on petrol 95 cost?', a: `At ${h.num(EX.spalanie_pb, 1)} l/100 km and today’s cap of ${h.l(O.brutto.pb95)}, a kilometre costs ${h.zl(rok('pb95').naKm, 2)} and 100 km ${h.zl(rok('pb95').na100, 2)}. Enter your own consumption in the calculator, since a small city car and an SUV often differ by a factor of two.` },
-      { q: 'What will petrol 95 cost in 2027?', a: `If the CPN (Lower Fuel Prices) package lapses and wholesale stays put, about ${h.l(po2027('pb95'))}, or ${h.gr(po2027('pb95') - sk('pb95').brutto)} more a litre. That is a scenario with 23% VAT and full excise, not a market forecast; the ${h.a('po2027', 'fuel prices 2027')} page works it out.` },
+      { q: 'What will petrol 95 cost in 2027?', a: `If wholesale stays put, about ${h.l(styczen('pb95'))} in January: VAT stays at 8% but full excise returns. From 1 February, if 23% VAT returns, about ${h.l(po2027('pb95'))}. That is a scenario, not a market forecast; the ${h.a('po2027', 'fuel prices 2027')} page works it out.` },
       { q: 'Can petrol 95 be cheaper than the cap at a station?', a: `Yes, the cap is the highest price. The Weekly Oil Bulletin average shows that in many weeks the typical price was slightly below the maximum. The week-by-week comparison is on the ${h.a('srednia', 'average fuel prices')} page. Supermarket stations and large chains are often the ones that sell below the maximum price.` },
     ],
     body: (h) => {

@@ -3,10 +3,11 @@ import NumberField from '../ui/NumberField';
 import SelectField from '../ui/SelectField';
 import { Frame, ResultPanel, T, zl, litr, opcje, useStan, NAZWY, nr, pct, dzien, type L, type Paliwo } from './kit';
 import type { Skl } from './Po2027Calc';
+import { rokMP } from '../../lib/engine/ceny';
 
-interface Props { lang: L; sklad: Record<Paliwo, Skl>; poz: number | null; ogl: string; litry?: number; paliwo?: Paliwo; methodHref?: string }
+interface Props { lang: L; sklad: Record<Paliwo, Skl>; poz: number | null; ogl: string; url: string; rok: string; litry?: number; paliwo?: Paliwo; methodHref?: string }
 
-export default function SkladCalc({ lang, sklad, poz, ogl, litry: l0 = 975, paliwo = 'pb95', methodHref }: Props) {
+export default function SkladCalc({ lang, sklad, poz, ogl, url, rok, litry: l0 = 975, paliwo = 'pb95', methodHref }: Props) {
   const [v, set] = useStan({ p: paliwo as string, l: l0 });
   const p = (['pb95', 'pb98', 'on'].includes(v.p as string) ? v.p : 'pb95') as Paliwo;
   const l = v.l as number;
@@ -31,10 +32,10 @@ export default function SkladCalc({ lang, sklad, poz, ogl, litry: l0 = 975, pali
       rows={[
         { label: T(lang, 'Paliwo w hurcie (bez akcyzy i opłaty)', 'Wholesale fuel (before excise and levy)'), value: litr(k.hurt, lang) },
         { label: T(lang, 'Koszty i marża stacji (0,30 zł/l z ustawy)', 'Station costs and margin (PLN 0.30/l by law)'), value: litr(k.marza, lang) },
-        { label: T(lang, 'Akcyza (obniżona)', 'Excise (reduced)'), value: litr(k.akcyza, lang) },
-        { label: T(lang, 'Opłata paliwowa 2026', '2026 fuel levy'), value: litr(k.oplata, lang) },
+        { label: rok === '2026' ? T(lang, 'Akcyza (obniżona)', 'Excise (reduced)') : T(lang, 'Akcyza', 'Excise'), value: litr(k.akcyza, lang) },
+        { label: T(lang, `Opłata paliwowa ${rok}`, `${rok} fuel levy`), value: litr(k.oplata, lang) },
         { label: T(lang, 'VAT 8 %', 'VAT 8%'), value: litr(k.vat, lang), strong: true },
       ]}
-      hyp={T(lang, `${poz ? `Cena netto ${litr(k.netto, lang)} i cena z VAT z obwieszczenia w Monitorze Polskim 2026, poz. ${poz}, z ${dzien(ogl, lang, false, true)}.` : `Cena z VAT z komunikatu Ministerstwa Energii z ${dzien(ogl, lang, false, true)}; cena netto ${litr(k.netto, lang)} = cena z VAT ÷ 1,08.`} Cena hurtowa = netto − 0,30 zł kosztów i marży stacji − akcyza − opłata paliwowa (wzór z ustawy o zapasach, w źródłach). Opłata emisyjna i zapasy obowiązkowe siedzą w cenie hurtowej.`, `${poz ? `Net price ${litr(k.netto, lang)} and VAT-inclusive price from Monitor Polski 2026, item ${poz}, of ${dzien(ogl, lang, false, true)}.` : `VAT-inclusive price from the Ministry of Energy announcement of ${dzien(ogl, lang, false, true)}; net price ${litr(k.netto, lang)} = VAT-inclusive price ÷ 1.08.`} Wholesale = net − PLN 0.30 − excise − fuel levy (Article 34a(2) of the Stocks Act). The emission fee and compulsory stocks sit inside the wholesale price.`)}
+      hyp={T(lang, `${poz ? `Cena netto ${litr(k.netto, lang)} i cena z VAT z obwieszczenia w Monitorze Polskim ${rokMP(url)}, poz. ${poz}, z ${dzien(ogl, lang, false, true)}.` : `Cena z VAT z komunikatu Ministerstwa Energii z ${dzien(ogl, lang, false, true)}; cena netto ${litr(k.netto, lang)} = cena z VAT ÷ 1,08.`} Cena hurtowa = netto − 0,30 zł kosztów i marży stacji − akcyza − opłata paliwowa (wzór z ustawy o zapasach, w źródłach). Opłata emisyjna i zapasy obowiązkowe siedzą w cenie hurtowej.`, `${poz ? `Net price ${litr(k.netto, lang)} and VAT-inclusive price from Monitor Polski ${rokMP(url)}, item ${poz}, of ${dzien(ogl, lang, false, true)}.` : `VAT-inclusive price from the Ministry of Energy announcement of ${dzien(ogl, lang, false, true)}; net price ${litr(k.netto, lang)} = VAT-inclusive price ÷ 1.08.`} Wholesale = net − PLN 0.30 − excise − fuel levy (Article 34a(2) of the Stocks Act). The emission fee and compulsory stocks sit inside the wholesale price.`)}
       methodHref={methodHref} copyText={`${NAZWY[lang][p]}: ${litr(podatki, lang)}`} />} />;
 }

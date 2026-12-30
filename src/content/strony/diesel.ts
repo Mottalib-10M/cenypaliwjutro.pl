@@ -1,5 +1,5 @@
 import { defineStrona } from '../../lib/strona-typy';
-import { O, zm, kiedy, rok, EX, po2027, sk, euZl } from '../wspolne';
+import { O, zm, kiedy, rok, EX, po2027, styczen, sk, euZl } from '../wspolne';
 
 export default defineStrona({
   id: 'diesel', group: 'ceny', order: 6, tool: 'koszt', toolProps: { paliwo: 'on' },
@@ -18,7 +18,7 @@ export default defineStrona({
     faqs: (h) => [
       { q: 'Czy olej napędowy zimowy kosztuje więcej?', a: 'Nie w zakresie limitu. Cena maksymalna dotyczy oleju napędowego bez względu na klasę, więc olej przejściowy i zimowy, sprzedawany od jesieni, mają ten sam limit. Paliwa premium sprzedawane pod własnymi nazwami handlowymi także muszą się w nim zmieścić, jeśli są olejem napędowym.' },
       { q: 'Czy firmy transportowe płacą tę samą cenę?', a: 'Cena maksymalna dotyczy sprzedaży detalicznej na stacjach. Duzi odbiorcy kupujący w hurcie, z bazy albo na kartach flotowych z rabatem płacą według własnych umów. Przedsiębiorca może odliczyć VAT od paliwa na zasadach ogólnych, więc dla niego liczy się cena netto z obwieszczenia.' },
-      { q: 'Ile będzie kosztował diesel w 2027 r.?', a: `Jeśli VAT wróci do 23 %, akcyza do stawki ustawowej, a hurt zostanie na dzisiejszym poziomie, około ${h.l(po2027('on'))}, o ${h.gr(po2027('on') - sk('on').brutto)} więcej na litrze. Scenariusz uwzględnia też wyższą opłatę paliwową na 2027 r.; liczy go strona ${h.a('po2027', 'ceny paliw 2027')}.` },
+      { q: 'Ile będzie kosztował diesel w 2027 r.?', a: `Jeśli hurt zostanie na dzisiejszym poziomie, w styczniu około ${h.l(styczen('on'))}, bo wraca akcyza ustawowa. Od 1 lutego, jeśli VAT wróci do 23 %, około ${h.l(po2027('on'))}. Scenariusz uwzględnia też wyższą opłatę paliwową na 2027 r.; liczy go strona ${h.a('po2027', 'ceny paliw 2027')}.` },
       { q: 'Gdzie w Europie diesel jest tańszy?', a: `Według tygodniowego biuletynu cen paliw Komisji Europejskiej średnia cena diesla w Polsce wynosiła ${h.l(h.D.zlL(h.D.WOB_OST.on))}, w Niemczech ${h.l(euZl('DE', 'on') ?? 0)}, w Czechach ${h.l(euZl('CZ', 'on') ?? 0)}. Pełne porównanie 27 krajów jest na stronie ${h.a('europa', 'ceny paliw w Europie')}. Wszystkie liczby to średnie krajowe z poniedziałku, przeliczone po kursie podanym w biuletynie.` },
     ],
     body: (h) => {
@@ -46,7 +46,7 @@ ${h.table(['Miesiąc', 'Średnia', 'Najniższa', 'Najwyższa', 'Ogłoszenia'], m
     faqs: (h) => [
       { q: 'Does winter diesel cost more?', a: 'Not within the cap. The maximum price covers diesel whatever its grade, so transitional and winter diesel, sold from autumn, have the same cap. Premium diesels sold under their own brand names must also stay within it if they are diesel fuel.' },
       { q: 'Do haulage firms pay the same price?', a: 'The maximum price covers retail sales at stations. Large buyers purchasing wholesale, from a depot or on discounted fleet cards pay under their own contracts. A business can deduct VAT on fuel under the general rules, so for it the net price in the notice is what counts.' },
-      { q: 'What will diesel cost in 2027?', a: `If VAT returns to 23%, excise to the statutory rate and wholesale stays at today’s level, about ${h.l(po2027('on'))}, which is ${h.gr(po2027('on') - sk('on').brutto)} more a litre. The scenario also includes the higher 2027 fuel levy; the ${h.a('po2027', 'fuel prices 2027')} page works it out.` },
+      { q: 'What will diesel cost in 2027?', a: `If wholesale stays at today’s level, about ${h.l(styczen('on'))} in January, because statutory excise returns. From 1 February, if VAT goes back to 23%, about ${h.l(po2027('on'))}. The scenario also includes the higher 2027 fuel levy; the ${h.a('po2027', 'fuel prices 2027')} page works it out.` },
       { q: 'Where in Europe is diesel cheaper?', a: `According to the Weekly Oil Bulletin the average diesel price was ${h.l(h.D.zlL(h.D.WOB_OST.on))} in Poland, ${h.l(euZl('DE', 'on') ?? 0)} in Germany and ${h.l(euZl('CZ', 'on') ?? 0)} in Czechia. The full comparison of 27 countries is on the ${h.a('europa', 'fuel prices in Europe')} page. All figures are national Monday averages converted at the bulletin’s own rate.` },
     ],
     body: (h) => {
