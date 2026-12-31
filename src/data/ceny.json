@@ -2705,9 +2705,29 @@
 },
 "url": "https://api.sejm.gov.pl/eli/acts/MP/2026/1265/text.pdf",
 "od": "2026-12-30",
-"do": null,
+"do": "2026-12-30",
 "okres": 2,
 "ogl_dzien": "2026-12-29"
+},
+{
+"src": "mp",
+"poz": 1268,
+"ogl": "2026-12-30",
+"net": {
+"pb95": 5.48,
+"pb98": 6.06,
+"on": 6.32
+},
+"brutto": {
+"pb95": 5.92,
+"pb98": 6.55,
+"on": 6.82
+},
+"url": "https://api.sejm.gov.pl/eli/acts/MP/2026/1268/text.pdf",
+"od": "2026-12-31",
+"do": null,
+"okres": 2,
+"ogl_dzien": "2026-12-30"
 }
 ]
 }
