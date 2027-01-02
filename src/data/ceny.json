@@ -1,5 +1,5 @@
 {
-"odczyt": "2026-12-31",
+"odczyt": "2027-01-02",
 "okresy": [
 {
 "od": "2026-03-31",
@@ -2845,16 +2845,20 @@
 "ogl_dzien": "2026-12-29"
 },
 {
-"src": "govpl",
-"poz": null,
+"src": "mp",
+"poz": 1268,
 "ogl": "2026-12-30",
-"net": null,
+"net": {
+"pb95": 5.48,
+"pb98": 6.06,
+"on": 6.32
+},
 "brutto": {
 "pb95": 5.92,
 "pb98": 6.55,
 "on": 6.82
 },
-"url": "https://www.gov.pl/web/energia/maksymalna-cena-detaliczna-paliw-obowiazujaca-31-grudnia-2026-r",
+"url": "https://api.sejm.gov.pl/eli/acts/MP/2026/1268/text.pdf",
 "od": "2026-12-31",
 "do": null,
 "okres": 2,
